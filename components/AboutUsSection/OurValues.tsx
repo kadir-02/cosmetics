@@ -13,7 +13,7 @@ const OurValues = ({ sectionData }: Props) => {
     // split heading into first word + rest, so you can style them differently
     // const [firstWord, ...restWords] = heading.split(' ');
     // const restOfHeading = restWords.join(' ');
-
+console.log("commitment sectionData",sectionData);
     return (
         <section className="max-w-7xl mx-auto p-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">

@@ -1,4 +1,3 @@
-// PriceRangeSlider.tsx (renamed from PriceFilter in the original snippet, assuming it's the component for the slider)
 "use client";
 
 import { Range } from "react-range";
@@ -9,41 +8,49 @@ interface Props {
   max: number;
   setMin: (val: number) => void;
   setMax: (val: number) => void;
-  initialMin: number,
-  initialMax: number
+  initialMin: number;
+  initialMax: number;
 }
 
-const STEP = 10;
-const MIN = 0;
-const MAX = 4000; // This max value might need to be adjusted based on your actual product prices
+const STEP = 1;
 
-const clamp = (value: number, min: number, max: number) => {
-  return Math.min(Math.max(value, min), max);
-};
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), max);
 
+const PriceRangeSlider = ({
+  min,
+  max,
+  setMin,
+  setMax,
+  initialMin,
+  initialMax,
+}: Props) => {
+  // CHANGE 1: convert the strings from the API to real numbers
+  const lo = Number(initialMin);
+  const hi = Number(initialMax);
 
-const PriceRangeSlider = ({ min, max, setMin, setMax, initialMin, initialMax }: Props) => {
-
-  const clampedMin = clamp(min, initialMin, initialMax);
-  const clampedMax = clamp(max, initialMin, initialMax);
-
-  const [values, setValues] = useState([clampedMin, clampedMax]);
+  const [values, setValues] = useState<number[]>([
+    clamp(Number(min), lo, hi),
+    clamp(Number(max), lo, hi),
+  ]);
 
   useEffect(() => {
-    // Only update internal state if min/max from props actually change
-    // and are within the allowed range to prevent infinite loops or unnecessary re-renders
-    const newClampedMin = clamp(min, initialMin, initialMax);
-    const newClampedMax = clamp(max, initialMin, initialMax);
-    if (values[0] !== newClampedMin || values[1] !== newClampedMax) {
-      setValues([newClampedMin, newClampedMax]);
-    }
-  }, [min, max, initialMin, initialMax]); // Depend on min and max props
+    const newMin = clamp(Number(min), lo, hi);
+    const newMax = clamp(Number(max), lo, hi);
+    setValues((prev) =>
+      prev[0] !== newMin || prev[1] !== newMax ? [newMin, newMax] : prev,
+    );
+  }, [min, max, lo, hi]);
 
   const handleChange = (vals: number[]) => {
     setValues(vals);
     setMin(vals[0]);
     setMax(vals[1]);
   };
+
+  // CHANGE 2: do not render the slider if the range is invalid
+  // (this must stay AFTER the hooks above)
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo >= hi) return null;
 
   return (
     <div className="px-3 py-4">
@@ -55,13 +62,13 @@ const PriceRangeSlider = ({ min, max, setMin, setMax, initialMin, initialMax }: 
         <Range
           values={values}
           step={STEP}
-          min={initialMin}
-          max={initialMax}
+          min={lo} // CHANGE 3: was initialMin
+          max={hi} // CHANGE 3: was initialMax
           onChange={handleChange}
           renderTrack={({ props, children }) => {
             const [minVal, maxVal] = values;
-            const left = `${((minVal - initialMin) / (initialMax - initialMin)) * 100}%`;
-            const right = `${100 - ((maxVal - initialMin) / (initialMax - initialMin)) * 100}%`;
+            const left = `${((minVal - lo) / (hi - lo)) * 100}%`;
+            const right = `${100 - ((maxVal - lo) / (hi - lo)) * 100}%`;
 
             return (
               <div
@@ -70,24 +77,25 @@ const PriceRangeSlider = ({ min, max, setMin, setMax, initialMin, initialMax }: 
               >
                 <div
                   className="absolute h-2 bg-[#22365D] rounded-full"
-                  style={{
-                    left: left,
-                    right: right,
-                  }}
+                  style={{ left, right }}
                 />
                 {children}
               </div>
             );
           }}
-          renderThumb={({ props }) => (
-            <div
-              {...props}
-              className="w-4 h-4 bg-white rounded-full border-2 border-black shadow-md cursor-pointer"
-            />
-          )}
+          // CHANGE 4: pull `key` out so it is not spread
+          renderThumb={({ props }) => {
+            const { key, ...rest } = props as typeof props & { key?: string };
+            return (
+              <div
+                key={key}
+                {...rest}
+                className="w-4 h-4 bg-white rounded-full border-2 border-black shadow-md cursor-pointer"
+              />
+            );
+          }}
         />
       </div>
-
     </div>
   );
 };

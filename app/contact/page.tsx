@@ -30,7 +30,7 @@ declare global {
         form_name?: string;
         submitted_email?: string;
         submitted_subject?: string;
-      }
+      },
     ) => void;
   }
 }
@@ -69,7 +69,7 @@ export default function ContactFormSection() {
       try {
         const res = await apiCore<CompanySettingsApiResponse>(
           "/company-settings",
-          "GET"
+          "GET",
         );
         setCompany(res.result[0]);
       } catch {
@@ -106,7 +106,7 @@ export default function ContactFormSection() {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -123,7 +123,7 @@ export default function ContactFormSection() {
         "/connect/contact_form",
         "POST",
         formData,
-        token || undefined
+        token || undefined,
       );
       toast.success("Message sent successfully!");
 
@@ -184,7 +184,7 @@ export default function ContactFormSection() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="border border-[#213E5A] text-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white"
+                  className="border border-gray-300 text-[#213E5A] rounded px-2 py-1 sm:px-4 sm:py-2 bg-white"
                 />
                 {errors.name && (
                   <span className="text-sm text-red-500 mt-1">
@@ -201,7 +201,7 @@ export default function ContactFormSection() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="border border-[#213E5A] text-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white"
+                  className="border border-gray-300 text-[#213E5A] rounded px-2 py-1 sm:px-4 sm:py-2 bg-white"
                 />
                 {errors.email && (
                   <span className="text-sm text-red-500 mt-1">
@@ -218,7 +218,7 @@ export default function ContactFormSection() {
                   value={formData.phone_number}
                   onChange={handleChange}
                   required
-                  className="border border-[#213E5A] text-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white"
+                  className="border border-gray-300 text-[#213E5A] rounded px-2 py-1 sm:px-4 sm:py-2 bg-white"
                   // Added type="tel" for better mobile keyboard experience, though validation handles digits
                   type="tel"
                 />
@@ -235,7 +235,7 @@ export default function ContactFormSection() {
                 value={formData.city}
                 onChange={handleChange}
                 required
-                className="border border-[#213E5A] text-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white"
+                className="border border-gray-300 text-[#213E5A] rounded px-2 py-1 sm:px-4 sm:py-2 bg-white"
               />
 
               <select
@@ -243,7 +243,7 @@ export default function ContactFormSection() {
                 value={formData.country}
                 onChange={handleChange}
                 required
-                className="border border-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white text-gray-600 w-full text-[16px]"
+                className="border border-gray-300 rounded px-2 py-1 sm:px-4 sm:py-2 bg-white text-gray-600 w-full text-[16px]"
               >
                 <option value="">Select Country</option>
                 {Object.keys(countryStateMap).map((country) => (
@@ -259,7 +259,7 @@ export default function ContactFormSection() {
                 onChange={handleChange}
                 required
                 disabled={!formData.country}
-                className="border border-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white text-gray-600 w-full text-[16px]"
+                className="border border-gray-300 rounded px-2 py-1 sm:px-4 sm:py-2 bg-white text-gray-600 w-full text-[16px]"
               >
                 <option value="">Select State</option>
                 {availableStates.map((state) => (
@@ -275,7 +275,7 @@ export default function ContactFormSection() {
                 value={formData.subject}
                 onChange={handleChange}
                 required
-                className="col-span-1 sm:col-span-2 border border-[#213E5A] text-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white"
+                className="col-span-1 sm:col-span-2 border border-gray-300 text-[#213E5A] rounded px-2 py-1 sm:px-4 sm:py-2 bg-white"
               />
 
               <textarea
@@ -284,7 +284,7 @@ export default function ContactFormSection() {
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}
-                className="col-span-1 sm:col-span-2 border border-[#213E5A] text-[#213E5A] rounded-md px-2 py-1 sm:px-4 sm:py-2 bg-white"
+                className="col-span-1 sm:col-span-2 border border-gray-300 text-[#213E5A] rounded px-2 py-1 sm:px-4 sm:py-2 bg-white"
               />
 
               <button

@@ -54,7 +54,7 @@ const StoreLocator = ({ storeItems }: Props) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow p-2">
+    <div className="bg-white text-black rounded-lg shadow p-2">
       {/* Top Search Bar */}
       <div className='flex sm:flex-row flex-col justify-between py-3 sm:gap-3 gap-3'>
         <div className='md:min-w-2/3'>
@@ -130,7 +130,7 @@ const StoreLocator = ({ storeItems }: Props) => {
         </div>
 
         {/* Store List Section */}
-        <div className="w-full md:w-1/3 max-h-[600px] overflow-y-auto bg-white">
+        <div className="w-full md:w-1/3 max-h-[600px] overflow-y-auto text-black bg-white">
           <ul className="space-y-4">
             {storeData.map((store) => (
               <li

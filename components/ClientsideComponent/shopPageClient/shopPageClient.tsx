@@ -20,14 +20,13 @@ export default function ShopPageClient({ categories, initialProducts }: Props) {
   const [selectedSubcats, setSelectedSubcats] = useState<number[]>([]);
   const [selectedTags, setSelectedTags] = useState<number[]>([]);
   const [sortOrder, setSortOrder] = useState<SortOrder>("");
-  const [min, setMin] = useState(initialProducts?.minPrice);
-  const [max, setMax] = useState(initialProducts?.maxPrice);
-  const [initialMinPrice, setInitialMinPrice] = useState(
-    initialProducts?.minPrice
-  );
-  const [initialMaxPrice, setInitialMaxPrice] = useState(
-    initialProducts?.maxPrice
-  );
+const minBound = Number(initialProducts?.minPrice ?? 0);
+const maxBound = Number(initialProducts?.maxPrice ?? 0);
+
+const [min, setMin] = useState(minBound);
+const [max, setMax] = useState(maxBound);
+const [initialMinPrice] = useState(minBound);
+const [initialMaxPrice] = useState(maxBound);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [showMobileFilters, setShowMobileFilters] = useState(false);

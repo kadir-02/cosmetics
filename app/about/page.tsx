@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const page = async () => {
   const response: any = await getAboutUsData();
-  // console.log("sectionData", response);
+  console.log("sectionData", response);
 
   return (
     <div>
